@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карманный психолог - Помощь детям</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        header {
+            background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .robot-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .emergency-banner {
+            background: linear-gradient(90deg, #ff6b6b 0%, #ff8e8e 100%);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            border-bottom: 2px solid #ff4757;
+        }
+
+        .emergency-banner a {
+            color: white;
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 10px;
+            border-radius: 10px;
+            margin-left: 10px;
+        }
+
+        .chat-container {
+            padding: 20px;
+            height: 400px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 12px 18px;
+            border-radius: 20px;
+            line-height: 1.5;
+            position: relative;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .bot-message {
+            align-self: flex-start;
+            background-color: #f0f8ff;
+            border-bottom-left-radius: 5px;
+        }
+
+        .user-message {
+            align-self: flex-end;
+            background-color: #4facfe;
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+
+        .input-area {
+            display: flex;
+            padding: 15px;
+            border-top: 1px solid #e0e0e0;
+            background-color: #f9f9f9;
+        }
+
+        input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 2px solid #4facfe;
+            border-radius: 30px;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        button {
+            background-color: #4facfe;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 12px 25px;
+            margin-left: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #3a9df5;
+            transform: scale(1.05);
+        }
+
+        .problem-categories {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            padding: 20px;
+        }
+
+        .category {
+            background-color: #f0f8ff;
+            border: 2px solid #4facfe;
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .category:hover {
+            background-color: #e1f1ff;
+            transform: translateY(-5px);
+        }
+
+        .category-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .emotion-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 20px;
+        }
+
+        .emotion-btn {
+            background-color: #fff;
+            border: 2px solid #4facfe;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .emotion-btn.selected {
+            background-color: #4facfe;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .emotion-btn:hover {
+            background-color: #e1f1ff;
+            transform: scale(1.1);
+        }
+
+        .selected-emotions {
+            text-align: center;
+            padding: 10px;
+            background: #f0f8ff;
+            border-radius: 15px;
+            margin: 10px 20px;
+            border: 2px dashed #4facfe;
+        }
+
+        .confirm-btn {
+            display: block;
+            margin: 15px auto;
+            padding: 12px 30px;
+            background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .confirm-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .confirm-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .advice-box {
+            background: linear-gradient(135deg, #fff9c4 0%, #fff59d 100%);
+            border: 2px solid #ffd54f;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 20px;
+            text-align: center;
+        }
+
+        .advice-title {
+            color: #ff6f00;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .activity-suggestion {
+            background: #e8f5e9;
+            border: 2px solid #4caf50;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px 0;
+            text-align: left;
+        }
+
+        .activity-title {
+            color: #2e7d32;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        footer {
+            margin-top: 20px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .help-contacts {
+            background: #f0f8ff;
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 15px;
+            border: 2px solid #4facfe;
+        }
+
+        .help-contacts h3 {
+            color: #4facfe;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .problem-categories {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .robot-icon {
+                position: static;
+                margin-top: 10px;
+            }
+            
+            .emotion-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Карманный психолог</h1>
+            <div class="subtitle">Помогаю детям справляться с проблемами</div>
+            <div class="robot-icon">🤖</div>
+        </header>
+
+        <div class="emergency-banner">
+            💙 Бесплатный телефон доверия для детей: 
+            <a href="tel:88002000122">8-800-2000-122</a>
+            (круглосуточно, по всей России)
+        </div>
+
+        <div class="chat-container" id="chatContainer">
+            <div class="message bot-message">
+                Привет! Я твой карманный психолог. Я здесь, чтобы помочь тебе с любыми проблемами. Как тебя зовут?
+            </div>
+        </div>
+
+        <div class="input-area">
+            <input type="text" id="userInput" placeholder="Напиши сообщение...">
+            <button id="sendButton">Отправить</button>
+        </div>
+
+        <div class="problem-categories hidden" id="categories">
+            <div class="category" data-category="school">
+                <div class="category-icon">📚</div>
+                <div>Школа и учёба</div>
+            </div>
+            <div class="category" data-category="friends">
+                <div class="category-icon">👫</div>
+                <div>Друзья и общение</div>
+            </div>
+            <div class="category" data-category="family">
+                <div class="category-icon">🏠</div>
+                <div>Семья и родители</div>
+            </div>
+            <div class="category" data-category="emotions">
+                <div class="category-icon">😢</div>
+                <div>Эмоции и чувства</div>
+            </div>
+        </div>
+
+        <div class="emotion-buttons hidden" id="emotionButtons">
+            <div class="emotion-btn" data-emotion="happy">😊</div>
+            <div class="emotion-btn" data-emotion="sad">😢</div>
+            <div class="emotion-btn" data-emotion="angry">😠</div>
+            <div class="emotion-btn" data-emotion="scared">😨</div>
+            <div class="emotion-btn" data-emotion="confused">😕</div>
+            <div class="emotion-btn" data-emotion="tired">😴</div>
+            <div class="emotion-btn" data-emotion="excited">😃</div>
+            <div class="emotion-btn" data-emotion="proud">😌</div>
+            <div class="emotion-btn" data-emotion="anxious">😰</div>
+            <div class="emotion-btn" data-emotion="mixed">🎭</div>
+        </div>
+
+        <div class="selected-emotions hidden" id="selectedEmotions">
+            <div id="selectedEmotionsText">Выбрано эмоций: 0</div>
+            <button class="confirm-btn" id="confirmEmotions" disabled>Готово</button>
+        </div>
+
+        <div class="advice-box hidden" id="adviceBox">
+            <div class="advice-title">💡 Мой анализ и советы для тебя:</div>
+            <div id="adviceContent"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="help-contacts">
+            <h3>📞 Экстренная помощь:</h3>
+            <p><strong>8-800-2000-122</strong> - Единый детский телефон доверия (бесплатно по России)</p>
+            <p><strong>112</strong> - Единый номер экстренных служб</p>
+            <p>Не бойся обращаться за помощью! Ты не одинок!</p>
+        </div>
+        <p>Этот сайт создан для помощи детям. Если тебе нужна срочная помощь, обязательно поговори с родителями или взрослым, которому доверяешь.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatContainer = document.getElementById('chatContainer');
+            const userInput = document.getElementById('userInput');
+            const sendButton = document.getElementById('sendButton');
+            const categories = document.getElementById('categories');
+            const emotionButtons = document.getElementById('emotionButtons');
+            const selectedEmotions = document.getElementById('selectedEmotions');
+            const selectedEmotionsText = document.getElementById('selectedEmotionsText');
+            const confirmEmotions = document.getElementById('confirmEmotions');
+            const adviceBox = document.getElementById('adviceBox');
+            const adviceContent = document.getElementById('adviceContent');
+            
+            let userName = '';
+            let conversationStage = 'greeting';
+            let currentProblemType = '';
+            let selectedEmotionsList = [];
+            
+            // База анализа эмоций и советов
+            const emotionAnalysis = {
+                // Анализ отдельных эмоций
+                'happy': {
+                    analysis: "Радость - прекрасное чувство! Ты находишь что-то хорошее в своей жизни, и это замечательно.",
+                    advice: "Наслаждайся этим состоянием! Поделись своей радостью с близкими - это умножит счастье."
+                },
+                'sad': {
+                    analysis: "Грусть показывает, что что-то важно для тебя. Это естественная реакция на потерю или разочарование.",
+                    advice: "Позволь себе побыть грустным. Поплачь, если хочется - слезы помогают выпустить напряжение."
+                },
+                'angry': {
+                    analysis: "Злость говорит о нарушенных границах или несправедливости. Это защитная эмоция.",
+                    advice: "Попробуй выразить злость безопасно: побей подушку, порви бумагу или нарисуй свои чувства."
+                },
+                'scared': {
+                    analysis: "Страх защищает тебя от опасности. Он показывает, что ситуация кажется тебе угрожающей.",
+                    advice: "Сделай глубокий вдох и представь, что ты в безопасном месте. Страх станет меньше."
+                },
+                'confused': {
+                    analysis: "Растерянность возникает, когда сталкиваешься с чем-то новым или сложным.",
+                    advice: "Не торопись. Запиши все мысли на бумаге - так будет проще разобраться."
+                },
+                'tired': {
+                    analysis: "Усталость - сигнал, что тебе нужен отдых. Твое тело и психика просят перерыва.",
+                    advice: "Сделай паузу. Поспи, погуляй на свежем воздухе или просто полежи в тишине."
+                },
+                'excited': {
+                    analysis: "Волнение наполняет тебя энергией! Ты ждешь чего-то хорошего или интересного.",
+                    advice: "Направь эту энергию в творчество или подготовку к предстоящему событию."
+                },
+                'proud': {
+                    analysis: "Гордость показывает, что ты ценишь свои достижения и усилия.",
+                    advice: "Похвали себя! Ты действительно молодец. Запомни это чувство успеха."
+                },
+                'anxious': {
+                    analysis: "Тревога говорит о беспокойстве за будущее. Ты заботишься о том, что важно.",
+                    advice: "Сосредоточься на настоящем моменте. Что ты видишь, слышишь, чувствуешь прямо сейчас?"
+                },
+                'mixed': {
+                    analysis: "Смешанные чувства - признак сложной, но важной для тебя ситуации.",
+                    advice: "Прими все свои эмоции. Не нужно выбирать одну - все они часть тебя."
+                }
+            };
+
+            // Анализ комбинаций эмоций
+            const combinationAnalysis = {
+                // Комбинации 2 эмоций
+                'happy_sad': {
+                    analysis: "Радость и грусть вместе - это как прощание с чем-то хорошим. Ты ценишь то, что было, но грустишь, что это заканчивается.",
+                    advice: "Поблагодари за хорошие моменты и позволь себе немного погрустить. Новые радости обязательно появятся."
+                },
+                'angry_sad': {
+                    analysis: "Злость маскирует глубокую грусть. Тебя что-то сильно ранило, и злость - защита от этой боли.",
+                    advice: "Признай свою боль. Иногда за злостью скрывается обида или разочарование."
+                },
+                'scared_excited': {
+                    analysis: "Страх и волнение - спутники новых начинаний. Ты стоишь на пороге чего-то важного!",
+                    advice: "Сделай маленький шаг вперед. Помни: все новое сначала кажется страшным."
+                },
+                'confused_tired': {
+                    analysis: "Усталость усиливает растерянность. Когда мы истощены, все кажется сложнее.",
+                    advice: "Сначала отдохни, потом возвращайся к размышлениям. После отдыха все станет яснее."
+                },
+                'anxious_tired': {
+                    analysis: "Тревога истощает, а усталость усиливает тревогу. Это замкнутый круг.",
+                    advice: "Сосредоточься на простых действиях: глубоком дыхании, теплом напитке, короткой прогулке."
+                },
+
+                // Комбинации 3+ эмоций
+                'multiple_positive': {
+                    analysis: "Преобладают положительные эмоции! Ты находишься в хорошем состоянии и видишь много хорошего вокруг.",
+                    advice: "Наслаждайся этим периодом! Запомни эти чувства - они помогут в трудные моменты."
+                },
+                'multiple_negative': {
+                    analysis: "Сейчас тебе действительно тяжело. Негативные эмоции переполняют тебя, и это нормально в сложных ситуациях.",
+                    advice: "Не оставайся один. Поговори с кем-то, кому доверяешь. Ты не должен справляться со всем в одиночку."
+                },
+                'multiple_mixed': {
+                    analysis: "Настоящий эмоциональный коктейль! Твои чувства сложны и многогранны, что говорит о глубине переживаний.",
+                    advice: "Не пытайся сразу во всем разобраться. Иногда нужно просто побыть со своими чувствами."
+                }
+            };
+
+            // Конкретные упражнения и активности
+            const activities = {
+                'calming': [
+                    {
+                        title: "🌬️ Дыхание квадратом",
+                        description: "Вдохни на 4 счета, задержи дыхание на 4 счета, выдохни на 4 счета, снова задержка на 4 счета. Повтори 5 раз."
+                    },
+                    {
+                        title: "🎨 Нарисуй свои чувства",
+                        description: "Возьми цветные карандаши и нарисуй, как выглядят твои эмоции. Не думай о красоте - просто вырази себя."
+                    },
+                    {
+                        title: "📝 Письмо самому себе",
+                        description: "Напиши письмо о своих чувствах, а потом прочитай его как будто от друга."
+                    }
+                ],
+                'energizing': [
+                    {
+                        title: "💃 Танцевальная пауза",
+                        description: "Включи любимую музыку и потанцуй 3-5 минут. Двигайся так, как хочет твое тело."
+                    },
+                    {
+                        title: "🚶 Прогулка на свежем воздухе",
+                        description: "Выйди на улицу и просто пройдись. Обращай внимание на природу вокруг."
+                    },
+                    {
+                        title: "🎵 Создай плейлист настроения",
+                        description: "Собери песни, которые отражают твое состояние или помогают его изменить."
+                    }
+                ],
+                'reflective': [
+                    {
+                        title: "🤔 Вопросы для размышления",
+                        description: "Спроси себя: 'Что я сейчас действительно чувствую?' и 'Чего я на самом деле хочу?'"
+                    },
+                    {
+                        title: "⭐ Три хорошие вещи",
+                        description: "Запиши три вещи, за которые ты благодарен сегодня, даже если они кажутся мелкими."
+                    },
+                    {
+                        title: "🔮 Представь лучший исход",
+                        description: "Закрой глаза и представь, что все сложилось самым лучшим образом. Что ты видишь?"
+                    }
+                ]
+            };
+
+            function getEmotionName(emotion) {
+                const names = {
+                    'happy': 'радость',
+                    'sad': 'грусть', 
+                    'angry': 'злость',
+                    'scared': 'страх',
+                    'confused': 'растерянность',
+                    'tired': 'усталость',
+                    'excited': 'волнение',
+                    'proud': 'гордость',
+                    'anxious': 'тревогу',
+                    'mixed': 'смешанные чувства'
+                };
+                return names[emotion] || emotion;
+            }
+
+            function analyzeEmotions(emotions) {
+                if (emotions.length === 0) {
+                    return {
+                        analysis: "Тебе сложно определить свои чувства, и это нормально.",
+                        advice: "Попробуй просто понаблюдать за собой без оценки. Что происходит в твоем теле? Какие мысли приходят?",
+                        activities: activities.reflective
+                    };
+                }
+
+                // Анализ преобладающих эмоций
+                const positiveEmotions = ['happy', 'excited', 'proud'];
+                const negativeEmotions = ['sad', 'angry', 'scared', 'anxious'];
+                const neutralEmotions = ['confused', 'tired', 'mixed'];
+
+                let positiveCount = 0;
+                let negativeCount = 0;
+                let neutralCount = 0;
+
+                emotions.forEach(emotion => {
+                    if (positiveEmotions.includes(emotion)) positiveCount++;
+                    else if (negativeEmotions.includes(emotion)) negativeCount++;
+                    else neutralCount++;
+                });
+
+                // Определение общего тона
+                let overallTone = 'mixed';
+                if (positiveCount > negativeCount + neutralCount) overallTone = 'positive';
+                else if (negativeCount > positiveCount + neutralCount) overallTone = 'negative';
+
+                // Поиск специфических комбинаций
+                if (emotions.length === 2) {
+                    const key1 = `${emotions[0]}_${emotions[1]}`;
+                    const key2 = `${emotions[1]}_${emotions[0]}`;
+                    
+                    if (combinationAnalysis[key1]) {
+                        return {
+                            ...combinationAnalysis[key1],
+                            activities: getActivitiesForCombination(emotions)
+                        };
+                    } else if (combinationAnalysis[key2]) {
+                        return {
+                            ...combinationAnalysis[key2],
+                            activities: getActivitiesForCombination(emotions)
+                        };
+                    }
+                }
+
+                // Общий анализ на основе преобладающих эмоций
+                let analysis = "";
+                let advice = "";
+
+                if (overallTone === 'positive') {
+                    analysis = combinationAnalysis.multiple_positive.analysis;
+                    advice = combinationAnalysis.multiple_positive.advice;
+                } else if (overallTone === 'negative') {
+                    analysis = combinationAnalysis.multiple_negative.analysis;
+                    advice = combinationAnalysis.multiple_negative.advice;
+                } else {
+                    analysis = combinationAnalysis.multiple_mixed.analysis;
+                    advice = combinationAnalysis.multiple_mixed.advice;
+                }
+
+                // Добавляем анализ отдельных эмоций
+                if (emotions.length <= 3) {
+                    emotions.forEach(emotion => {
+                        if (emotionAnalysis[emotion]) {
+                            analysis += " " + emotionAnalysis[emotion].analysis;
+                        }
+                    });
+                }
+
+                return {
+                    analysis: analysis,
+                    advice: advice,
+                    activities: getActivitiesForCombination(emotions)
+                };
+            }
+
+            function getActivitiesForCombination(emotions) {
+                const hasNegative = emotions.some(e => ['sad', 'angry', 'scared', 'anxious'].includes(e));
+                const hasPositive = emotions.some(e => ['happy', 'excited', 'proud'].includes(e));
+                const hasTired = emotions.includes('tired');
+                const hasConfused = emotions.includes('confused');
+
+                if (hasNegative && !hasPositive) {
+                    return activities.calming;
+                } else if (hasTired && !hasPositive) {
+                    return [...activities.calming, ...activities.energizing];
+                } else if (hasConfused) {
+                    return activities.reflective;
+                } else if (hasPositive && !hasNegative) {
+                    return activities.energizing;
+                } else {
+                    // Смешанные эмоции
+                    return [...activities.calming, ...activities.reflective];
+                }
+            }
+
+            function displayAdvice(analysisResult, emotions) {
+                const emotionNames = emotions.map(em => getEmotionName(em));
+                let html = `
+                    <div style="margin-bottom: 15px;">
+                        <strong>Твои эмоции:</strong> ${emotionNames.join(', ')}
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <strong>Мой анализ:</strong> ${analysisResult.analysis}
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <strong>Что можно сделать:</strong> ${analysisResult.advice}
+                    </div>
+                    <div>
+                        <strong>💫 Попробуй эти упражнения:</strong>
+                `;
+
+                analysisResult.activities.forEach((activity, index) => {
+                    if (index < 3) { // Показываем только 3 упражнения
+                        html += `
+                            <div class="activity-suggestion">
+                                <div class="activity-title">${activity.title}</div>
+                                <div>${activity.description}</div>
+                            </div>
+                        `;
+                    }
+                });
+
+                html += `</div>`;
+                adviceContent.innerHTML = html;
+                adviceBox.classList.remove('hidden');
+            }
+
+            // Функция добавления сообщения в чат
+            function addMessage(text, isUser = false) {
+                const messageDiv = document.createElement('div');
+                messageDiv.classList.add('message');
+                messageDiv.classList.add(isUser ? 'user-message' : 'bot-message');
+                messageDiv.textContent = text;
+                chatContainer.appendChild(messageDiv);
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            }
+
+            // Функция обработки ответа пользователя
+            function processUserInput(input) {
+                if (conversationStage === 'greeting') {
+                    userName = input;
+                    addMessage(input, true);
+                    showCategories();
+                    setTimeout(() => {
+                        addMessage(`Приятно познакомиться, ${userName}! Я здесь, чтобы выслушать тебя и помочь разобраться в любой ситуации. О чём ты хочешь поговорить?`);
+                    }, 1000);
+                    conversationStage = 'problemSelection';
+                } else if (conversationStage === 'problemDetails') {
+                    addMessage(input, true);
+                    showEmotionButtons();
+                    setTimeout(() => {
+                        addMessage('Спасибо, что поделился. А сейчас какие чувства у тебя вызывает эта ситуация? Ты можешь выбрать несколько эмоций - это поможет мне лучше понять тебя и дать хорошие советы.');
+                    }, 1000);
+                    conversationStage = 'emotionSelection';
+                } else if (conversationStage === 'followUp') {
+                    addMessage(input, true);
+                    setTimeout(() => {
+                        if (input.toLowerCase().includes('да') || input.toLowerCase().includes('еще')) {
+                            addMessage('Хорошо, давай поговорим о чём-то еще. Выбери категорию:');
+                            showCategories();
+                            conversationStage = 'problemSelection';
+                        } else {
+                            addMessage('Рад был помочь! Помни, ты всегда можешь вернуться, если захочешь поговорить. Береги себя! 💙');
+                            categories.classList.add('hidden');
+                            emotionButtons.classList.add('hidden');
+                            selectedEmotions.classList.add('hidden');
+                            adviceBox.classList.add('hidden');
+                        }
+                    }, 1000);
+                }
+            }
+
+            // Показать категории проблем
+            function showCategories() {
+                categories.classList.remove('hidden');
+                emotionButtons.classList.add('hidden');
+                selectedEmotions.classList.add('hidden');
+                adviceBox.classList.add('hidden');
+                
+                document.querySelectorAll('.category').forEach(category => {
+                    category.addEventListener('click', function() {
+                        const categoryType = this.getAttribute('data-category');
+                        currentProblemType = categoryType;
+                        addMessage(this.querySelector('div:last-child').textContent, true);
+                        categories.classList.add('hidden');
+                        setTimeout(() => {
+                            const messages = {
+                                'school': 'Расскажи, что происходит в школе? Может, трудности с уроками или отношениями с одноклассниками?',
+                                'friends': 'Что случилось с друзьями? Расскажи, что тебя беспокоит в общении.',
+                                'family': 'Что происходит в семье? Я готов выслушать и помочь разобраться.',
+                                'emotions': 'Какие чувства ты испытываешь? Попробуй описать, что происходит внутри.'
+                            };
+                            addMessage(messages[categoryType]);
+                        }, 1000);
+                        conversationStage = 'problemDetails';
+                    });
+                });
+            }
+
+            // Показать кнопки эмоций
+            function showEmotionButtons() {
+                emotionButtons.classList.remove('hidden');
+                categories.classList.add('hidden');
+                selectedEmotions.classList.remove('hidden');
+                adviceBox.classList.add('hidden');
+                
+                selectedEmotionsList = [];
+                updateSelectedEmotionsDisplay();
+                
+                // Сброс выделения всех эмоций
+                document.querySelectorAll('.emotion-btn').forEach(btn => {
+                    btn.classList.remove('selected');
+                });
+                
+                // Обработчики для эмоций
+                document.querySelectorAll('.emotion-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const emotion = this.getAttribute('data-emotion');
+                        
+                        if (selectedEmotionsList.includes(emotion)) {
+                            // Удаляем эмоцию, если уже выбрана
+                            selectedEmotionsList = selectedEmotionsList.filter(e => e !== emotion);
+                            this.classList.remove('selected');
+                        } else {
+                            // Добавляем эмоцию
+                            selectedEmotionsList.push(emotion);
+                            this.classList.add('selected');
+                        }
+                        
+                        updateSelectedEmotionsDisplay();
+                    });
+                });
+                
+                // Обработчик для кнопки подтверждения
+                confirmEmotions.addEventListener('click', function() {
+                    let userMessage = 'Я чувствую: ';
+                    const emotionNames = selectedEmotionsList.map(em => getEmotionName(em));
+                    
+                    if (selectedEmotionsList.length === 0) {
+                        userMessage = 'Мне сложно определить свои чувства';
+                    } else if (selectedEmotionsList.length === 1) {
+                        userMessage += emotionNames[0];
+                    } else {
+                        userMessage += emotionNames.slice(0, -1).join(', ') + ' и ' + emotionNames[emotionNames.length - 1];
+                    }
+                    
+                    addMessage(userMessage, true);
+                    emotionButtons.classList.add('hidden');
+                    selectedEmotions.classList.add('hidden');
+                    
+                    setTimeout(() => {
+                        // Анализируем выбранные эмоции
+                        const analysisResult = analyzeEmotions(selectedEmotionsList);
+                        addMessage('Спасибо, что поделился своими чувствами! Я проанализировал твои эмоции и подготовил для тебя советы.');
+                        
+                        setTimeout(() => {
+                            // Показываем детальный анализ и советы
+                            displayAdvice(analysisResult, selectedEmotionsList);
+                            
+                            setTimeout(() => {
+                                addMessage("Как ты себя чувствуешь теперь? Хочешь попробовать одно из упражнений или поговорить о чем-то еще?");
+                                conversationStage = 'followUp';
+                            }, 2000);
+                        }, 1500);
+                    }, 1000);
+                });
+            }
+
+            function updateSelectedEmotionsDisplay() {
+                const count = selectedEmotionsList.length;
+                selectedEmotionsText.textContent = `Выбрано эмоций: ${count}`;
+                confirmEmotions.disabled = count === 0;
+                
+                if (count > 0) {
+                    const emotionNames = selectedEmotionsList.map(em => getEmotionName(em));
+                    selectedEmotionsText.textContent += ` (${emotionNames.join(', ')})`;
+                }
+            }
+
+            // Обработчик нажатия кнопки отправки
+            sendButton.addEventListener('click', function() {
+                const message = userInput.value.trim();
+                if (message) {
+                    processUserInput(message);
+                    userInput.value = '';
+                }
+            });
+
+            // Обработчик нажатия Enter
+            userInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendButton.click();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
